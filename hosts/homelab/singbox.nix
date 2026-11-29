@@ -98,6 +98,15 @@ in
             action = "sniff";
           }
           {
+            domain_suffix = [
+              "kimi.com"
+              "kimi.ai"
+              "moonshot.cn"
+              "moonshot.ai"
+            ];
+            outbound = "outbound:direct";
+          }
+          {
             rule_set = [
               "geoip-ru"
               "geosite-ea"
