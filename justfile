@@ -20,10 +20,10 @@ clean host:
     ssh root@{{host}} 'nix-collect-garbage -d'
 
 update-unifideck:
-    nix run nixpkgs#nix-update -- --flake unifideck --version-regex 'Release-(.*)'
+    nix run github:Mic92/nix-update/v1.17.0 -- --flake unifideck --version-regex 'Release-(.*)'
 
 update-yandex-station:
-    nix run nixpkgs#nix-update -- \
+    nix run github:Mic92/nix-update/v1.17.0 -- \
         --flake yandex-station \
         --version-regex 'v(.*)' \
         --override-filename pkgs/yandex-station.nix
