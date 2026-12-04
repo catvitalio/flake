@@ -25,11 +25,11 @@
         "nixpkgs": "nixpkgs_2"
       },
       "locked": {
-        "lastModified": 1796249278,
-        "narHash": "sha256-hbjWVgzKKx1NmMMwAz6pHNebbACm+96HqHRlSSIKau0=",
+        "lastModified": 1796350491,
+        "narHash": "sha256-QPI0gYQ2nfHwLnHi52YsxKhdioaLMA1uHFtBHqKR0gc=",
         "owner": "chaotic-cx",
         "repo": "nyx",
-        "rev": "744742813aff48b5b91c06b6310c227de5c78b0f",
+        "rev": "3acdd6f1541825bc7aa5188231eb92d1e2ec6d11",
         "type": "github"
       },
       "original": {
@@ -131,11 +131,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796230872,
-        "narHash": "sha256-9a7gXi6n3D0sDrTLAxe7nPuGnORAJLEUD5RdYAnQaIs=",
+        "lastModified": 1796309565,
+        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "143473a3f5ea6e53c3b3160ea2fa1bf0d57c2440",
+        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
         "type": "github"
       },
       "original": {
@@ -346,11 +346,11 @@
     "secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1789917257,
-        "narHash": "sha256-J58yY95nr/KgdFkHLsqAmssFv/Q/Rc6TxOameco0ylI=",
+        "lastModified": 1796366612,
+        "narHash": "sha256-XVY0baxrn2MnFyjU9083xhkcNBpOr//9TN1ht7SNSh8=",
         "ref": "refs/heads/main",
-        "rev": "227fdd2133aa5c1f2c12143530507866a56db2e1",
-        "revCount": 32,
+        "rev": "d83ada14f25ec0ecb7a9158a0b2ab79ee150e834",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@github.com/catvitalio/secrets.git"
       },
