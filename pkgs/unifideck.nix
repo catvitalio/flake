@@ -21,11 +21,11 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "unifideck";
-  version = "0.8.0";
+  version = "0.8.1";
 
   src = fetchurl {
     url = "https://github.com/mubaraknumann/unifideck/releases/download/Release-${finalAttrs.version}/unifideck.prod.v${finalAttrs.version}.zip";
-    hash = "sha256-b+ekVm5wGtpk87yQzRSPpOQuOyPlyuc2G5WAMrLhHSA=";
+    hash = "sha256-OHZj/viMMTMZEi0tRv1mVpnOuqtEjXLYYmx5LWW22p4=";
   };
 
   nativeBuildInputs = [
