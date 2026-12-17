@@ -11,7 +11,7 @@
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
-    configurationLimit = config.my.generationLimit;
+    configurationLimit = 4;
   };
 
   environment.systemPackages = [ pkgs.sbctl ];
