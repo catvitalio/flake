@@ -98,6 +98,12 @@ in
             action = "sniff";
           }
           {
+            network = "udp";
+            port = 443;
+            action = "route-options";
+            udp_timeout = "5m";
+          }
+          {
             domain_suffix = [
               "kimi.com"
               "kimi.ai"
