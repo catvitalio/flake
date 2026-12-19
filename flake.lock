@@ -144,6 +144,47 @@
         "type": "github"
       }
     },
+    "home-manager-unstable": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797631142,
+        "narHash": "sha256-c9rrvbLgGgexQwot/5DPVymKy+qTZk0YuGo+g38OV9I=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "6249d08823f93dc35cb6fdfaeab58acce9de216a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
+    "home-manager_2": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797631148,
+        "narHash": "sha256-cZPEolQTyWfSDkPBiGabnE3dWw7KsWiCX39c8V3HKvk=",
+        "owner": "nix-community",
+        "repo": "home-manager",
+        "rev": "5d530c2d34fbaeb586fa426147423f66966a2048",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "ref": "release-26.11",
+        "repo": "home-manager",
+        "type": "github"
+      }
+    },
     "jovian": {
       "inputs": {
         "nix-github-actions": "nix-github-actions",
@@ -185,6 +226,27 @@
       "original": {
         "owner": "nix-community",
         "repo": "lanzaboote",
+        "type": "github"
+      }
+    },
+    "nix-darwin": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797297802,
+        "narHash": "sha256-Kk6j555cr76dbVRIRdRYcKkTnH5orhqD5E0QyCmSTmA=",
+        "owner": "nix-darwin",
+        "repo": "nix-darwin",
+        "rev": "4748a9b01d0df23ea74e42fe300c51a1900a5c20",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-darwin",
+        "ref": "nix-darwin-26.11",
+        "repo": "nix-darwin",
         "type": "github"
       }
     },
@@ -272,16 +334,16 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1797455030,
-        "narHash": "sha256-Hfj9Ae0p9fi2b+O5NY3ohlPrzF4oZhR4WtuWeVP8AvY=",
+        "lastModified": 1797538450,
+        "narHash": "sha256-L+QR2/Mrnz3s/osFfYnHwhWvRuLm4gRwi0CdcWtnN8Y=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "5d67bbb77f884d1241d78cc7037efa20762c5294",
+        "rev": "d33083e70a19ddc785e800fe616d5458c4651efb",
         "type": "github"
       },
       "original": {
         "owner": "NixOS",
-        "ref": "nixos-26.05",
+        "ref": "nixos-26.11",
         "repo": "nixpkgs",
         "type": "github"
       }
@@ -313,8 +375,11 @@
         "agenix": "agenix",
         "chaotic": "chaotic",
         "disko": "disko",
+        "home-manager": "home-manager_2",
+        "home-manager-unstable": "home-manager-unstable",
         "jovian": "jovian",
         "lanzaboote": "lanzaboote",
+        "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "secrets": "secrets",

@@ -1,9 +1,10 @@
-{ pkgs, ... }:
+let
+  enablePciPower = "echo on > /sys/bus/pci/devices/0000:04:00.0/power/control";
+in
 {
   boot = {
     loader.systemd-boot.enable = true;
     loader.efi.canTouchEfiVariables = true;
-    initrd.systemd.enable = false;
     initrd.availableKernelModules = [
       "nvme"
       "xhci_pci"
@@ -33,7 +34,8 @@
   powerManagement = {
     enable = true;
     cpuFreqGovernor = "schedutil";
-    powerUpCommands = "echo on > /sys/bus/pci/devices/0000:04:00.0/power/control";
+    bootCommands = enablePciPower;
+    resumeCommands = enablePciPower;
   };
 
   environment.sessionVariables = {

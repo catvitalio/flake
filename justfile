@@ -1,12 +1,15 @@
-deploy host:
-    nix run nixpkgs#nixos-rebuild -- \
-        switch \
-        --flake .#{{host}} \
-        --target-host root@{{host}} \
-        --build-host root@{{host}}
+deploy-nixos host:
+    nix run nixpkgs#nixos-rebuild -- switch \
+        --flake .#{{quote(host)}} \
+        --target-host root@{{quote(host)}} \
+        --build-host root@{{quote(host)}}
 
-deploy-homelab: (deploy "homelab")
-deploy-steam: (deploy "steam")
+deploy-darwin host:
+    sudo darwin-rebuild switch --flake .#{{quote(host)}}
+
+deploy-homelab: (deploy-nixos "homelab")
+deploy-steam: (deploy-nixos "steam")
+deploy-macbook: (deploy-darwin "macbook")
 
 build-steam:
     ssh root@homelab 'systemctl start nightly-build-steam.service && readlink /var/lib/nightly-build/steam/result'

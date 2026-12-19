@@ -33,9 +33,8 @@ in
 
   services.adguardhome = {
     enable = true;
-    host = adguardAddress;
-    port = adguardPort;
     settings = {
+      http.address = "${adguardAddress}:${toString adguardPort}";
       dns = {
         bind_hosts = [ adguardAddress ];
         port = adguardDnsPort;

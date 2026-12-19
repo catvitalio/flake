@@ -1,9 +1,21 @@
 {
-  description = "NixOS configuration flake";
+  description = "NixOS and macOS configuration flake";
 
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
+    nix-darwin = {
+      url = "github:nix-darwin/nix-darwin/nix-darwin-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    home-manager-unstable = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     agenix.url = "github:ryantm/agenix";
     disko.url = "github:nix-community/disko";
 
@@ -40,6 +52,9 @@
       self,
       nixpkgs,
       nixpkgs-unstable,
+      nix-darwin,
+      home-manager,
+      home-manager-unstable,
       agenix,
       disko,
       jovian,
@@ -67,9 +82,18 @@
         yandex-station = nixpkgs.legacyPackages.${packageSystem}.callPackage ./pkgs/yandex-station.nix { };
       });
 
+      darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
+        specialArgs.pkgsUnstable = nixpkgs-unstable.legacyPackages.aarch64-darwin;
+        modules = [
+          home-manager.darwinModules.home-manager
+          ./hosts/macbook
+        ];
+      };
+
       nixosConfigurations = {
         homelab = mkHost nixpkgs {
           modules = [
+            home-manager.nixosModules.home-manager
             disko.nixosModules.disko
             ./modules/reverse-proxy.nix
             ./modules/nightly-build.nix
@@ -80,6 +104,7 @@
 
         steam = mkHost nixpkgs-unstable {
           modules = [
+            home-manager-unstable.nixosModules.home-manager
             disko.nixosModules.disko
             jovian.nixosModules.default
             chaotic.nixosModules.default

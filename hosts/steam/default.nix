@@ -14,7 +14,7 @@
     ../../profiles/locale.nix
     ../../profiles/ssh.nix
     ../../profiles/nvim.nix
-    ../../profiles/users.nix
+    ../../profiles/users-nixos.nix
     ../../profiles/generations.nix
     ./wake/tv.nix
     ./wake/controller.nix
