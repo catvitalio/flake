@@ -9,12 +9,13 @@
 
 {
   imports = [
+    ../../modules/nightly-build.nix
     ../../profiles/age.nix
     ../../profiles/common.nix
     ../../profiles/locale.nix
     ../../profiles/ssh.nix
     ../../profiles/nvim.nix
-    ../../profiles/users-nixos.nix
+    ../../profiles/users/nixos.nix
     ../../profiles/generations.nix
     ./wake/tv.nix
     ./wake/controller.nix
@@ -30,7 +31,6 @@
   ];
 
   networking = {
-    hostName = "steam";
     networkmanager.enable = true;
     firewall.enable = false;
   };

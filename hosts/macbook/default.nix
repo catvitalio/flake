@@ -6,19 +6,20 @@
 }:
 
 {
-  imports = [ ../../profiles/users.nix ];
+  imports = [
+    ../../profiles/users/darwin.nix
+    ../../profiles/zsh/darwin.nix
+    ../../profiles/home
+    ../../profiles/home/direnv.nix
+    ../../profiles/home/ghostty.nix
+    ../../profiles/home/mise.nix
+    ../../profiles/home/orbstack.nix
+  ];
+
   nixpkgs.hostPlatform = "aarch64-darwin";
   system.stateVersion = 6;
-  system.primaryUser = config.my.user;
-  users.users.${config.my.user}.home = "/Users/${config.my.user}";
 
-  # Determinate Nix manages the daemon and its configuration.
-  nix.enable = false;
-
-  homebrew = {
-    enable = true;
-    enableZshIntegration = true;
-  };
+  homebrew.enable = true;
 
   environment.systemPackages = with pkgs; [
     config.services.postgresql.package.pg_config
@@ -29,6 +30,7 @@
     rustc
     rustfmt
     clippy
+    neovim
     ghostty-bin
   ];
 
@@ -44,5 +46,4 @@
       identMap = "admin ${user} postgres";
     };
 
-  home-manager.users.${config.my.user} = import ./home.nix;
 }

@@ -1,6 +1,5 @@
 {
   pkgs,
-  secrets,
   devices,
   ...
 }:
@@ -8,12 +7,15 @@
 {
 
   imports = [
+    ../../modules/reverse-proxy.nix
+    ../../modules/nightly-build.nix
+    ../../modules/sidestore-reflector.nix
     ../../profiles/age.nix
     ../../profiles/common.nix
     ../../profiles/locale.nix
     ../../profiles/ssh.nix
     ../../profiles/nvim.nix
-    ../../profiles/users-nixos.nix
+    ../../profiles/users/nixos.nix
     ../../profiles/generations.nix
     ../../profiles/nginx.nix
     ./age.nix
@@ -44,7 +46,6 @@
   system.stateVersion = "26.05";
 
   networking = {
-    hostName = "homelab";
     networkmanager = {
       enable = true;
       unmanaged = [ "eno1" ];

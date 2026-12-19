@@ -2,17 +2,22 @@
   self,
   secrets,
   agenix,
+  disko,
+  nixpkgs,
+  nixpkgs-unstable,
   system,
 }:
 
-let
-  agenix-cli = agenix.packages.${system}.default;
-in
-nixpkgsInput:
+name:
 {
-  modules,
+  unstable ? false,
+  modules ? [ ],
   specialArgs ? { },
 }:
+let
+  nixpkgsInput = if unstable then nixpkgs-unstable else nixpkgs;
+  agenix-cli = agenix.packages.${system}.default;
+in
 nixpkgsInput.lib.nixosSystem {
   inherit system;
   specialArgs = {
@@ -23,6 +28,9 @@ nixpkgsInput.lib.nixosSystem {
   modules = [
     agenix.nixosModules.default
     ({ pkgs, ... }: { _module.args.helpers = import ./helpers.nix pkgs; })
+    disko.nixosModules.disko
+    { networking.hostName = name; }
   ]
-  ++ modules;
+  ++ modules
+  ++ [ ../hosts/${name} ];
 }

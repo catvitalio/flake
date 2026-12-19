@@ -12,10 +12,6 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    home-manager-unstable = {
-      url = "github:nix-community/home-manager";
-      inputs.nixpkgs.follows = "nixpkgs-unstable";
-    };
     agenix.url = "github:ryantm/agenix";
     disko.url = "github:nix-community/disko";
 
@@ -54,7 +50,6 @@
       nixpkgs-unstable,
       nix-darwin,
       home-manager,
-      home-manager-unstable,
       agenix,
       disko,
       jovian,
@@ -66,52 +61,40 @@
       ...
     }:
     let
+      inherit (nixpkgs) lib;
       system = "x86_64-linux";
-      mkHost = import ./lib/mk-host.nix {
+      mkDarwin = import ./lib/mk-darwin.nix { inherit nix-darwin home-manager nixpkgs-unstable; };
+      mkNixOS = import ./lib/mk-nixos.nix {
         inherit
           self
           secrets
           agenix
+          disko
+          nixpkgs
+          nixpkgs-unstable
           system
           ;
       };
     in
     {
-      packages = nixpkgs.lib.genAttrs [ system "aarch64-darwin" ] (packageSystem: {
+      packages = lib.genAttrs [ system "aarch64-darwin" ] (packageSystem: {
         unifideck = nixpkgs-unstable.legacyPackages.${packageSystem}.callPackage ./pkgs/unifideck.nix { };
         yandex-station = nixpkgs.legacyPackages.${packageSystem}.callPackage ./pkgs/yandex-station.nix { };
       });
 
-      darwinConfigurations.macbook = nix-darwin.lib.darwinSystem {
-        specialArgs.pkgsUnstable = nixpkgs-unstable.legacyPackages.aarch64-darwin;
-        modules = [
-          home-manager.darwinModules.home-manager
-          ./hosts/macbook
-        ];
+      darwinConfigurations = lib.mapAttrs mkDarwin {
+        macbook = { };
       };
 
-      nixosConfigurations = {
-        homelab = mkHost nixpkgs {
+      nixosConfigurations = lib.mapAttrs mkNixOS {
+        homelab = { };
+        steam = {
+          unstable = true;
           modules = [
-            home-manager.nixosModules.home-manager
-            disko.nixosModules.disko
-            ./modules/reverse-proxy.nix
-            ./modules/nightly-build.nix
-            ./modules/sidestore-reflector.nix
-            ./hosts/homelab
-          ];
-        };
-
-        steam = mkHost nixpkgs-unstable {
-          modules = [
-            home-manager-unstable.nixosModules.home-manager
-            disko.nixosModules.disko
             jovian.nixosModules.default
             chaotic.nixosModules.default
             lanzaboote.nixosModules.lanzaboote
             steam-config-nix.nixosModules.default
-            ./modules/nightly-build.nix
-            ./hosts/steam
           ];
           specialArgs = {
             inherit shoehorn;
