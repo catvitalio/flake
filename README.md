@@ -8,6 +8,8 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 ## homelab
 
+[<img src="assets/hosts/homelab.png" alt="Jonsbo N5" width="240">](assets/hosts/homelab.png)
+
 ### Hardware
 - Ryzen 5 PRO 4650G
 - B550 Aorus Elite V2
@@ -30,6 +32,8 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 ## steam
 
+[<img src="assets/hosts/steam.png" alt="Lian Li A3-mATX Wood Edition" width="240">](assets/hosts/steam.png)
+
 ### Hardware
 - Ryzen 5 7500f
 - Sapphire NITRO+ B850M WIFI
@@ -47,6 +51,23 @@ This repository contains a complete NixOS system configuration using flakes, des
 - **LACT** - AMD GPU overclocking
 - **HDMI-CEC** - for waking up TV from sleep
 - **lanzaboote** - secure boot
+
+## macbook
+
+[<img src="assets/hosts/macbook.png" alt="MacBook Air M1 (2020)" width="240">](assets/hosts/macbook.png)
+
+### Hardware
+- Apple MacBook Air 2020
+- M1
+- 16GB RAM
+- 512GB SSD
+
+### Solutions
+- **nix-darwin** - macOS system configuration with Determinate Nix
+- **Home Manager** - User settings for Ghostty and Zsh integrations
+- **direnv and mise** - Per-project development environments and tool versions
+- **OrbStack** - Zsh integration for containers and Linux machines
+- **PostgreSQL 18** - Local database server for development
 
 ## Installation
 
