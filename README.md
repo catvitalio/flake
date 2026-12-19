@@ -8,7 +8,7 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 ## homelab
 
-[<img src="assets/hosts/homelab.png" alt="Jonsbo N5" width="240">](assets/hosts/homelab.png)
+<div align="center"><a href="assets/hosts/homelab.png"><img src="assets/hosts/homelab.png" alt="Jonsbo N5" width="240"></a></div>
 
 ### Hardware
 - Ryzen 5 PRO 4650G
@@ -32,7 +32,7 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 ## steam
 
-[<img src="assets/hosts/steam.png" alt="Lian Li A3-mATX Wood Edition" width="240">](assets/hosts/steam.png)
+<div align="center"><a href="assets/hosts/steam.png"><img src="assets/hosts/steam.png" alt="Lian Li A3-mATX Wood Edition" width="240"></a></div>
 
 ### Hardware
 - Ryzen 5 7500f
@@ -54,7 +54,7 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 ## macbook
 
-[<img src="assets/hosts/macbook.png" alt="MacBook Air M1 (2020)" width="240">](assets/hosts/macbook.png)
+<div align="center"><a href="assets/hosts/macbook.png"><img src="assets/hosts/macbook.png" alt="MacBook Air M1 (2020)" width="240"></a></div>
 
 ### Hardware
 - Apple MacBook Air 2020
