@@ -3,10 +3,10 @@
   pkgsUnstable,
   ...
 }:
-
 {
   imports = [
     ../../../dots/ghostty.nix
+    ../../../dots/orbstack.nix
     ./kafka.nix
     ./postgresql.nix
     ./redis.nix
@@ -49,7 +49,6 @@
     glab
     ngrok
     nodejs_26
-    ocrmypdf
     orbstack
     pgcli
     pi-coding-agent
