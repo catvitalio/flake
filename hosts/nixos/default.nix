@@ -86,5 +86,4 @@ in
       "root"
     ];
   };
-  nixpkgs.config.allowUnfree = true;
 }

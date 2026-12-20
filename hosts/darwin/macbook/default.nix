@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   pkgsUnstable,
   ...
@@ -8,33 +7,57 @@
 {
   imports = [
     ../../../dots/ghostty.nix
-    ../../../dots/orbstack.nix
+    ./kafka.nix
+    ./postgresql.nix
+    ./redis.nix
   ];
 
   nixpkgs.hostPlatform = "aarch64-darwin";
   system.stateVersion = 6;
 
-  environment.systemPackages = with pkgs; [
-    config.services.postgresql.package.pg_config
-    pkgsUnstable.uv
-    pre-commit
-    python315
-    cargo
-    rustc
-    rustfmt
-    clippy
-    ghostty-bin
+  fonts.packages = [ pkgs.maple-mono.NF-unhinted ];
+
+  homebrew.casks = [
+    "alt-tab"
+    "bitwarden"
+    "bruno"
+    "chatgpt"
+    "codex"
+    "discord"
+    "firefox"
+    "iloader"
+    "karabiner-elements"
+    "lulu"
+    "mac-mouse-fix"
+    "middle"
+    "raycast"
+    "rectangle"
+    "sentry-cli"
+    "sketch"
+    "spotify"
+    "steam"
+    "telegram"
+    "tor-browser"
+    "transmission"
+    "wordcraft"
   ];
 
-  services.postgresql =
-    let
-      user = config.system.primaryUser;
-    in
-    {
-      enable = true;
-      package = pkgs.postgresql_18;
-      dataDir = "${config.users.users.${user}.home}/.local/share/postgresql/18";
-      authentication = "local all postgres peer map=admin";
-      identMap = "admin ${user} postgres";
-    };
+  environment.systemPackages = with pkgs; [
+    android-tools
+    gh
+    ghostty-bin
+    glab
+    ngrok
+    nodejs_26
+    ocrmypdf
+    orbstack
+    pgcli
+    pi-coding-agent
+    pipenv
+    pre-commit
+    python315
+    python3Packages.ipython
+    pkgsUnstable.uv
+    yt-dlp
+  ];
 }
