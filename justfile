@@ -18,8 +18,8 @@ check:
     nixfmt --check flake.nix
     find dots hosts inventory lib modules pkgs -name '*.nix' -type f -exec nixfmt --check {} +
     bash -n modules/nightly-build/switch.sh
+    nix eval --no-update-lock-file --json .#nixosConfigurations --apply 'builtins.mapAttrs (_: host: host.config.system.build.toplevel.drvPath)'
     nix flake check --no-build --all-systems --no-update-lock-file
-    nix eval --json .#nixosConfigurations --apply 'builtins.mapAttrs (_: host: host.config.system.build.toplevel.drvPath)'
     nix eval --json .#darwinConfigurations --apply 'builtins.mapAttrs (_: host: host.system.drvPath)'
     nix eval --json .#packages --apply 'builtins.mapAttrs (_: builtins.mapAttrs (_: pkg: pkg.drvPath))'
 
