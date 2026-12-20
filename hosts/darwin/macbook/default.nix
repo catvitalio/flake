@@ -6,7 +6,6 @@
 {
   imports = [
     ../../../dots/ghostty.nix
-    ../../../dots/orbstack.nix
     ./kafka.nix
     ./postgresql.nix
     ./redis.nix
