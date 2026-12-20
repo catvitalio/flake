@@ -42,6 +42,9 @@ jobs:
           set -euo pipefail
           nix run nixpkgs#just -- update-unifideck
 
+      - name: Check hosts and packages
+        run: nix shell --inputs-from . nixpkgs#just nixpkgs#nixfmt -c just check
+
       - name: Commit and push
         shell: bash
         run: |

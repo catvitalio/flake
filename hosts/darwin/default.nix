@@ -1,0 +1,46 @@
+{ config, ... }:
+
+let
+  user = config.my.user;
+in
+{
+  # Determinate Nix manages the daemon and its configuration.
+  nix.enable = false;
+
+  homebrew = {
+    enable = true;
+    enableZshIntegration = true;
+  };
+
+  system.primaryUser = user;
+  users.knownUsers = [ "root" ];
+  users.users = {
+    ${user}.home = "/Users/${user}";
+
+    root = {
+      uid = 0;
+      gid = 0;
+      shell = "/bin/zsh";
+    };
+  };
+
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    backupFileExtension = "before-home-manager";
+    users.${user} = {
+      home.stateVersion = "26.05";
+
+      programs.zsh = {
+        enable = true;
+        dotDir = config.users.users.${user}.home;
+        enableCompletion = false;
+        history = {
+          size = config.programs.zsh.histSize;
+          append = true;
+          share = false;
+        };
+      };
+    };
+  };
+}

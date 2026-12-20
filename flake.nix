@@ -44,60 +44,35 @@
   };
 
   outputs =
-    {
-      self,
-      nixpkgs,
-      nixpkgs-unstable,
-      nix-darwin,
-      home-manager,
-      agenix,
-      disko,
-      jovian,
-      chaotic,
-      lanzaboote,
-      steam-config-nix,
-      shoehorn,
-      secrets,
-      ...
-    }:
+    inputs:
     let
+      inherit (inputs) nixpkgs nixpkgs-unstable;
       inherit (nixpkgs) lib;
       system = "x86_64-linux";
-      mkDarwin = import ./lib/mk-darwin.nix { inherit nix-darwin home-manager nixpkgs-unstable; };
-      mkNixOS = import ./lib/mk-nixos.nix {
-        inherit
-          self
-          secrets
-          agenix
-          disko
-          nixpkgs
-          nixpkgs-unstable
-          system
-          ;
-      };
+      mkHost = import ./lib/mk-host.nix { inherit inputs system; };
     in
     {
-      packages = lib.genAttrs [ system "aarch64-darwin" ] (packageSystem: {
-        unifideck = nixpkgs-unstable.legacyPackages.${packageSystem}.callPackage ./pkgs/unifideck.nix { };
-        yandex-station = nixpkgs.legacyPackages.${packageSystem}.callPackage ./pkgs/yandex-station.nix { };
-      });
+      packages.${system} = {
+        unifideck = nixpkgs-unstable.legacyPackages.${system}.callPackage ./pkgs/unifideck.nix { };
+        yandex-station = nixpkgs.legacyPackages.${system}.callPackage ./pkgs/yandex-station.nix { };
+      };
 
-      darwinConfigurations = lib.mapAttrs mkDarwin {
+      darwinConfigurations = lib.mapAttrs mkHost.darwin {
         macbook = { };
       };
 
-      nixosConfigurations = lib.mapAttrs mkNixOS {
+      nixosConfigurations = lib.mapAttrs mkHost.nixos {
         homelab = { };
         steam = {
           unstable = true;
           modules = [
-            jovian.nixosModules.default
-            chaotic.nixosModules.default
-            lanzaboote.nixosModules.lanzaboote
-            steam-config-nix.nixosModules.default
+            inputs.jovian.nixosModules.default
+            inputs.chaotic.nixosModules.default
+            inputs.lanzaboote.nixosModules.lanzaboote
+            inputs.steam-config-nix.nixosModules.default
           ];
           specialArgs = {
-            inherit shoehorn;
+            inherit (inputs) shoehorn;
           };
         };
       };

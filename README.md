@@ -2,7 +2,11 @@
 
 # Overview
 
-This repository contains a complete NixOS system configuration using flakes, designed for running self-hosted services and managing network infrastructure. The configuration is modular and organized for maintainability.
+This flake configures two NixOS machines and a Mac. Each host loads [shared settings](hosts/default.nix), the defaults for [NixOS](hosts/nixos/default.nix) or [Darwin](hosts/darwin/default.nix), and its own configuration. [inventory](inventory) holds device and network settings. Only devices with a `wireguard` entry become peers of homelab.
+
+The [shared Zsh profile](dots/zsh.nix) enables direnv and mise on every host. Use direnv for Nix development shells and dotenv files, and mise for tool versions and Python virtual environments. Avoid managing the same environment with both tools.
+
+Run `just check` to check formatting and evaluate every host and exported package without building or deploying. With only Nix installed, run `nix shell --inputs-from . nixpkgs#just nixpkgs#nixfmt -c just check`. Both commands need access to the private flake input.
 
 # Hosts
 
@@ -65,7 +69,6 @@ This repository contains a complete NixOS system configuration using flakes, des
 ### Solutions
 - **nix-darwin** - macOS system configuration with Determinate Nix
 - **Home Manager** - User settings for Ghostty and Zsh integrations
-- **direnv and mise** - Per-project development environments and tool versions
 - **OrbStack** - Zsh integration for containers and Linux machines
 - **PostgreSQL 18** - Local database server for development
 
@@ -73,7 +76,7 @@ This repository contains a complete NixOS system configuration using flakes, des
 
 Disk partitioning (example for steam machine):
 ```bash
-sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode zap_create_mount hosts/steam/disko.nix
+sudo nix --extra-experimental-features "nix-command flakes" run github:nix-community/disko -- --mode zap_create_mount hosts/nixos/steam/disko.nix
 ```
 
 Add personal ssh keys for secrets:
