@@ -1,4 +1,9 @@
-{ lib, pkgs, ... }:
+{
+  lib,
+  pkgs,
+  nvim-config,
+  ...
+}:
 
 let
   # On Darwin, let Homebrew add its completion directories to fpath before compinit.
@@ -14,11 +19,15 @@ in
     htop
     just
     mise
+    nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
     starship
     usage # Required by mise completions.
   ];
 
-  environment.variables.MISE_PYTHON_UV_VENV_AUTO = "source";
+  environment.variables = {
+    EDITOR = "nvim";
+    MISE_PYTHON_UV_VENV_AUTO = "source";
+  };
 
   programs.direnv = {
     enable = true;

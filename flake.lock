@@ -328,6 +328,26 @@
         "type": "github"
       }
     },
+    "nvim-config": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs-unstable"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797833217,
+        "narHash": "sha256-6GGhAui7LA8nCimEmMaIMGVT2DWsr2utsYvAhGV9eIA=",
+        "owner": "catvitalio",
+        "repo": "nvim-config",
+        "rev": "1bce0a3f583cdd25571ab8d943bd0e76219864df",
+        "type": "github"
+      },
+      "original": {
+        "owner": "catvitalio",
+        "repo": "nvim-config",
+        "type": "github"
+      }
+    },
     "pre-commit": {
       "inputs": {
         "flake-compat": "flake-compat",
@@ -361,6 +381,7 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs_4",
         "nixpkgs-unstable": "nixpkgs-unstable",
+        "nvim-config": "nvim-config",
         "secrets": "secrets",
         "shoehorn": "shoehorn",
         "steam-config-nix": "steam-config-nix"

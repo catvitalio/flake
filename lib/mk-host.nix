@@ -1,6 +1,7 @@
 { inputs, system }:
 let
   hostModules = platform: name: [
+    { _module.args.nvim-config = inputs.nvim-config; }
     ../hosts
     ../hosts/${platform}
     ../hosts/${platform}/${name}

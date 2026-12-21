@@ -12,6 +12,10 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
+    nvim-config = {
+      url = "github:catvitalio/nvim-config";
+      inputs.nixpkgs.follows = "nixpkgs-unstable";
+    };
     agenix.url = "github:ryantm/agenix";
     disko.url = "github:nix-community/disko";
 
