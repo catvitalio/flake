@@ -35,8 +35,6 @@
     phoneIp = devices.iphone.wireguard.ip;
   };
 
-  system.stateVersion = "26.05";
-
   networking = {
     networkmanager = {
       enable = true;

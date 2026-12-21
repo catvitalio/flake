@@ -16,6 +16,8 @@ in
     ../../modules/nightly-build
   ];
 
+  system.stateVersion = "26.11";
+
   time.timeZone = "Asia/Krasnoyarsk";
   i18n = {
     defaultLocale = "en_US.UTF-8";

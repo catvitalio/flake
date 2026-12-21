@@ -71,6 +71,4 @@
     bitwarden-desktop
     transmission_4-gtk
   ];
-
-  system.stateVersion = "26.05";
 }

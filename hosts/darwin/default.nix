@@ -1,9 +1,12 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
   user = config.my.user;
 in
 {
+  nixpkgs.hostPlatform = lib.mkDefault "aarch64-darwin";
+  system.stateVersion = 6;
+
   # Determinate Nix manages the daemon and its configuration.
   nix.enable = false;
 

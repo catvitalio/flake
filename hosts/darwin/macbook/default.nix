@@ -7,9 +7,6 @@
     ./redis.nix
   ];
 
-  nixpkgs.hostPlatform = "aarch64-darwin";
-  system.stateVersion = 6;
-
   fonts.packages = [ pkgs.maple-mono.NF-unhinted ];
 
   homebrew.casks = [
