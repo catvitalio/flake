@@ -1,8 +1,4 @@
-{
-  pkgs,
-  pkgsUnstable,
-  ...
-}:
+{ pkgs, ... }:
 {
   imports = [
     ../../../dots/ghostty.nix
@@ -55,7 +51,7 @@
     pre-commit
     python315
     python3Packages.ipython
-    pkgsUnstable.uv
+    uv
     yt-dlp
   ];
 }

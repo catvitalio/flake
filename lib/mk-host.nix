@@ -13,7 +13,6 @@ in
       modules ? [ ],
     }:
     inputs.nix-darwin.lib.darwinSystem {
-      specialArgs.pkgsUnstable = inputs.nixpkgs-unstable.legacyPackages.aarch64-darwin;
       modules = [
         inputs.home-manager.darwinModules.home-manager
       ]
