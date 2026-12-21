@@ -13,6 +13,7 @@ in
   homebrew = {
     enable = true;
     enableZshIntegration = true;
+    onActivation.cleanup = "uninstall";
   };
 
   system.primaryUser = user;

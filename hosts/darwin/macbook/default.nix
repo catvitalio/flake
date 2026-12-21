@@ -12,12 +12,7 @@
   homebrew.casks = [
     "alt-tab"
     "bitwarden"
-    "bruno"
-    "chatgpt"
     "codex"
-    "discord"
-    "firefox"
-    "iloader"
     "karabiner-elements"
     "lulu"
     "mac-mouse-fix"
@@ -30,18 +25,16 @@
     "steam"
     "telegram"
     "tor-browser"
-    "transmission"
     "wordcraft"
   ];
 
   environment.systemPackages = with pkgs; [
+    # CLI
     android-tools
     gh
-    ghostty-bin
     glab
     ngrok
     nodejs_26
-    orbstack
     pgcli
     pi-coding-agent
     pipenv
@@ -50,5 +43,15 @@
     python3Packages.ipython
     uv
     yt-dlp
+
+    # GUI
+    bruno-bin
+    chatgpt
+    discord
+    firefox-bin
+    ghostty-bin
+    iloader
+    orbstack
+    transmission_4-mac
   ];
 }
