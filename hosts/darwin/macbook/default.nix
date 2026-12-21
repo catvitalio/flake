@@ -13,6 +13,7 @@
     "alt-tab"
     "bitwarden"
     "codex"
+    "firefox"
     "karabiner-elements"
     "lulu"
     "mac-mouse-fix"
@@ -48,7 +49,6 @@
     bruno-bin
     chatgpt
     discord
-    firefox-bin
     ghostty-bin
     iloader
     orbstack
