@@ -29,7 +29,7 @@ in
     useUserPackages = true;
     backupFileExtension = "before-home-manager";
     users.${user} = {
-      home.stateVersion = "26.05";
+      home.stateVersion = "26.11";
 
       programs.zsh = {
         enable = true;
