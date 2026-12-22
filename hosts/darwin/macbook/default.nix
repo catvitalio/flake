@@ -13,6 +13,7 @@
     "alt-tab"
     "bitwarden"
     "codex"
+    "antigravity-cli"
     "firefox"
     "karabiner-elements"
     "lulu"
