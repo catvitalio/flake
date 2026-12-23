@@ -3,7 +3,7 @@ name: Update flake.lock
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * *"
+    - cron: "17 20 * * *" # 03:17 Asia/Krasnoyarsk (before 05:00 nightly build)
 
 permissions:
   contents: write
