@@ -7,8 +7,6 @@
     ./redis.nix
   ];
 
-  fonts.packages = [ pkgs.maple-mono.NF-unhinted ];
-
   homebrew = {
     taps = [ "yuccastream/tap" ];
     casks = [
@@ -31,6 +29,7 @@
       "tor-browser"
       "wordcraft"
       "yuccastream/tap/tuna"
+      "typora"
     ];
   };
 
@@ -54,7 +53,6 @@
     bruno-bin
     chatgpt
     discord
-    ghostty-bin
     iloader
     orbstack
     transmission_4-mac
