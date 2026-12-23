@@ -9,26 +9,30 @@
 
   fonts.packages = [ pkgs.maple-mono.NF-unhinted ];
 
-  homebrew.casks = [
-    "alt-tab"
-    "bitwarden"
-    "codex"
-    "antigravity-cli"
-    "firefox"
-    "karabiner-elements"
-    "lulu"
-    "mac-mouse-fix"
-    "middle"
-    "raycast"
-    "rectangle"
-    "sentry-cli"
-    "sketch"
-    "spotify"
-    "steam"
-    "telegram"
-    "tor-browser"
-    "wordcraft"
-  ];
+  homebrew = {
+    taps = [ "yuccastream/tap" ];
+    casks = [
+      "alt-tab"
+      "bitwarden"
+      "codex"
+      "antigravity-cli"
+      "firefox"
+      "karabiner-elements"
+      "lulu"
+      "mac-mouse-fix"
+      "middle"
+      "raycast"
+      "rectangle"
+      "sentry-cli"
+      "sketch"
+      "spotify"
+      "steam"
+      "telegram"
+      "tor-browser"
+      "wordcraft"
+      "yuccastream/tap/tuna"
+    ];
+  };
 
   environment.systemPackages = with pkgs; [
     # CLI
