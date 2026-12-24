@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   imports = [
+    ../../../dots/dev.nix
     ../../../dots/ghostty.nix
     ./kafka.nix
     ./postgresql.nix

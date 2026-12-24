@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  nvim-config,
   ...
 }:
 
@@ -19,7 +18,7 @@ in
     htop
     just
     mise
-    nvim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
+    neovim
     starship
     usage # Required by mise completions.
   ];
