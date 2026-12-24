@@ -335,11 +335,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797833217,
-        "narHash": "sha256-6GGhAui7LA8nCimEmMaIMGVT2DWsr2utsYvAhGV9eIA=",
+        "lastModified": 1798138359,
+        "narHash": "sha256-Imc5b1mIw2dRtrg+9MPn0a9eoAXr1CZpDYICp8NDDSI=",
         "owner": "catvitalio",
         "repo": "nvim-config",
-        "rev": "1bce0a3f583cdd25571ab8d943bd0e76219864df",
+        "rev": "a48b72cc7b25b2fb99392f03e47a7ae90a5703e6",
         "type": "github"
       },
       "original": {
