@@ -31,6 +31,7 @@
       "wordcraft"
       "yuccastream/tap/tuna"
       "typora"
+      "whichspace"
     ];
   };
 
@@ -41,7 +42,6 @@
     glab
     ngrok
     nodejs_26
-    pgcli
     pi-coding-agent
     pipenv
     pre-commit
