@@ -16,7 +16,6 @@
     # Language servers, formatters and linters.
     cargo
     clippy
-    codebook
     eslint
     go
     golangci-lint
