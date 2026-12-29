@@ -12,7 +12,6 @@ let
 in
 {
   imports = [
-    ../../modules/generations.nix
     ../../modules/nightly-build
   ];
 

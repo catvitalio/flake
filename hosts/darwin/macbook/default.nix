@@ -29,9 +29,13 @@
       "telegram"
       "tor-browser"
       "wordcraft"
+      "gridcraft"
       "yuccastream/tap/tuna"
       "typora"
       "whichspace"
+      "bruno"
+      "iloader"
+      "transmission"
     ];
   };
 
@@ -49,13 +53,6 @@
     python3Packages.ipython
     uv
     yt-dlp
-
-    # GUI
-    bruno-bin
-    chatgpt
-    discord
-    iloader
     orbstack
-    transmission_4-mac
   ];
 }

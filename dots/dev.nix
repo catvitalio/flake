@@ -13,6 +13,11 @@
     lazygit
     ripgrep
 
+    # Diagrams.
+    graphviz
+    mermaid-cli
+    plantuml
+
     # Language servers, formatters and linters.
     cargo
     clippy

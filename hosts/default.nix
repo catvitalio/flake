@@ -1,5 +1,6 @@
 {
   imports = [
+    ../modules/generations.nix
     ../modules/user.nix
     ../dots/zsh.nix
   ];
