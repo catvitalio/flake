@@ -48,7 +48,6 @@
         STEAM_EXTRA_COMPAT_TOOLS_PATHS =
           lib.makeSearchPathOutput "steamcompattool" ""
             config.programs.steam.extraCompatPackages;
-        LOW_LATENCY_LAYER = "1";
       };
     };
   };
