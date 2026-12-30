@@ -27,4 +27,9 @@
     ip = "10.100.0.13";
     publicKey = "My6sL9VAgCY+kcw96KUxkIfqEH2e1C1hrHJsUrk3yhc=";
   };
+
+  tv = {
+    lanIp = "192.168.1.35";
+    mac = "4c:6b:b8:02:9c:8a";
+  };
 }

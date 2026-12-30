@@ -23,7 +23,15 @@
   ];
 
   networking = {
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      # NetworkManager drops managed interfaces on PrepareForSleep before
+      # sleep.target starts, leaving tv-off.service without network to reach
+      # the TV over ADB. Let dhcpcd manage enp7s0 instead so it stays up until
+      # the kernel suspends.
+      unmanaged = [ "enp7s0" ];
+    };
+    interfaces.enp7s0.useDHCP = true;
     firewall.enable = false;
   };
 
