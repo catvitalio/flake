@@ -62,8 +62,6 @@
 
   programs.steam.extraCompatPackages = [ pkgs.proton-cachyos-bin_x86_64_v3 ];
 
-  hardware.graphics.extraPackages = [ pkgs.low-latency-layer ];
-
   environment.systemPackages = with pkgs; [
     wget
     firefox
